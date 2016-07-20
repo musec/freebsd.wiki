@@ -66,8 +66,8 @@ Add any desired admin accounts to the `wheel` (or similar) group,
 then create `/usr/local/etc/sudoers.d/localadmin`:
 
 ```
-root ALL=(ALL) NOPASSWD: ALL
-%wheel ALL=(ALL) NOPASSWD: ALL
+root ALL=(ALL) ALL
+%wheel ALL=(ALL) ALL
 ```
 
 Install the `sudo` package and enable the SSH server in `/etc/rc.conf`:
