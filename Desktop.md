@@ -3,8 +3,8 @@
 When running the standard FreeBSD installer from a USB stick,
 choose the `ZFS (Auto)` partitioning scheme, and add the
 entire disk as a single stripe.
-Enable the `Encrypt disks` and `Encrypt swap` options
-(this will require a strong passphrase).
+Enable the `Encrypt disks` option (this will require a strong passphrase).
+**This is a mandatory requirement for Memorial-purchased machines in case they hold personally-identifying information**.
 
 When adding the local user to the machine, add her/him
 to the `operator` group (or `wheel` to make a full admin).
