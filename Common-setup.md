@@ -65,6 +65,44 @@ Then bootstrap the `pkg` tool itself:
 ```
 
 
+## LDAP integration
+
+Install the `pam_ldap` and `nss_ldap` packages. Edit `/usr/local/etc/openldap/ldap.conf` to read:
+
+```
+BASE	dc=wds,dc=mun,dc=ca
+URI	ldap://memadc01.wds.mun.ca
+```
+
+Edit `/usr/local/etc/ldap.conf` (used by PAM-LDAP) to read:
+
+```
+host memadc01.wds.mun.ca
+base dc=wds,dc=mun,dc=ca
+
+#binddn cn=proxyuser,dc=padl,dc=com
+#bindpw secret
+
+# RFC 2307 (AD) mappings
+#nss_map_objectclass posixAccount user
+#nss_map_objectclass shadowAccount user
+nss_map_attribute uid sAMAccountName
+#nss_map_attribute homeDirectory unixHomeDirectory
+#nss_map_attribute shadowLastChange pwdLastSet
+#nss_map_objectclass posixGroup group
+nss_map_attribute uniqueMember member
+pam_login_attribute sAMAccountName
+pam_filter objectclass=user
+pam_password ad
+```
+
+Test with a simple query such as:
+
+```sh
+$ ldapsearch -D "your_username@mun.ca" -W -x "(sAMAccountName=your_username)"
+```
+
+
 ## Admin access
 
 Add any desired admin accounts to the `wheel` (or similar) group,
