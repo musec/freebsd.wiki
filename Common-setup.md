@@ -84,7 +84,7 @@ sshd_enable="yes"
 
 ## UTF-8 Support
 
-As of FreeBSD 10.2 UTF-8 is not enabled by default. To enable it on a system-wide basis you need to make the following changes.
+As of FreeBSD 10.2 UTF-8 is not enabled by default. To enable it on a system-wide basis (**not recommended**) you need to make the following changes.
 
 `/etc/login.conf`
 
