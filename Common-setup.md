@@ -32,9 +32,30 @@ pass inet proto tcp from any to any port ssh
 ```
 
 
+## Local DNS resolver
+
+FreeBSD ships with the `unbound` caching resolver, but Memorial doesn't participate in DNSSEC as `unbound` would expect. To disable DNSSEC (I know, terrible!), comment out the `auto-trust-anchor-file` entry in `/etc/unbound/unbound.conf`.  You may then need to restart the name server:
+
+```sh
+# service local_unbound restart
+```
+
+
 ## Local package cache
 
-Create `/usr/local/etc/pkg/repos/allendale.conf` to point at our local
+We have a local Varnish cache of the FreeBSD packages to speed up downloads.
+This does not allow anyone at Memorial to serruptitiously add or replace
+packages on your computer: the verification of the repository's contents is
+still done end-to-end using fingerprints shipped with FreeBSD itself.
+
+This cache requires HTTPS, which uses a TLS certificate that the base system doesn't know anything about.
+Before using our cache, therefore, first install the CA certs (which will bootstrap the `pkg` tool itself):
+
+```sh
+# pkg install ca_root_nss
+```
+
+Then, you can create `/usr/local/etc/pkg/repos/allendale.conf` to point at our local
 pkg cache:
 
 ```yaml
@@ -46,22 +67,12 @@ allendale: {
 }
 ```
 
-This does not allow anyone at Memorial to serruptitiously add or replace
-packages on your computer: the verification of the repository's contents is
-still done end-to-end using fingerprints shipped with FreeBSD itself.
-
-Disable the (less local) standard repository by creating `/usr/local/etc/pkg/repos/FreeBSD.conf`:
+Finally, disable the (now-slower) standard repository by creating `/usr/local/etc/pkg/repos/FreeBSD.conf`:
 
 ```yaml
 FreeBSD: {
     enabled: no
 }
-```
-
-Then bootstrap the `pkg` tool itself:
-
-```sh
-# pkg update
 ```
 
 
